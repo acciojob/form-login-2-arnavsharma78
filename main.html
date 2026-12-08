@@ -1,16 +1,46 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Login 2</title>
 </head>
-
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
-</script>
+  <form id="user-form">
+    <label for="first-name">First Name:</label>
+    <input type="text" id="first-name" name="First Name" required />
+    <br /><br />
 
+    <label for="last-name">Last Name:</label>
+    <input type="text" id="last-name" name="Last Name" required />
+    <br /><br />
+
+    <label for="phone-number">Phone Number:</label>
+    <input type="tel" id="phone-number" name="Phone Number" required />
+    <br /><br />
+
+    <label for="email-id">Email ID:</label>
+    <input type="email" id="email-id" name="Email ID" required />
+    <br /><br />
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('user-form');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const firstName = form.elements['First Name'].value;
+      const lastName = form.elements['Last Name'].value;
+      const phoneNumber = form.elements['Phone Number'].value;
+      const emailId = form.elements['Email ID'].value;
+
+      alert(
+        `First Name: ${firstName} Last Name: ${lastName} Phone Number: ${phoneNumber} Email ID: ${emailId}`
+      );
+    });
+  </script>
 </body>
-
 </html>
